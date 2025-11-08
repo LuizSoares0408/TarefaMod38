@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+
+<html xmlns="http://www.w3.org/1999/xhtml"
+xmlns:h="http://xmlns.jcp.org/jsf/html"
+xmlns:f="http://xmlns.jcp.org/jsf/core"
+xmlns:p="http://primefaces.org/ui">
+
+<h:head>
+<title>Cadastro de Cliente (JSF + Spring Boot)</title>
+<!-- Tema do PrimeFaces para uma aparência melhor -->
+<h:outputStylesheet library="primefaces" name="primeicons/primeicons.css" />
+</h:head>
+
+<h:body style="font-family: 'Inter', sans-serif; background-color: #f0f2f5; padding: 20px;">
+
+<!-- Container centralizado e responsivo -->
+<div style="max-width: 900px; margin: 0 auto; background-color: #ffffff; padding: 30px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);">
+
+	<!-- Componente para exibir mensagens (erros ou sucesso) -->
+	<p:growl id="messages" showDetail="true" life="5000" />
+	
+	<h:panelGrid columns="1" style="width: 100%; text-align: center;">
+		<p:outputLabel style="font-size: 28px; font-weight: 700; color: #1e40af;" value="Projeto Monolítico Didático" />
+		<p:outputLabel style="font-size: 16px; color: #4b5563;" value="Tecnologias: JSF, Spring Boot, JPA, PostgreSQL" />
+	</h:panelGrid>
+	
+	<p:separator style="margin: 20px 0;" />
+
+	<!-- Painel de Cadastro -->
+	<p:panel header="Formulário de Cliente" style="margin-bottom: 25px; border-radius: 8px;">
+		<h:form id="form-cadastro">
+			<h:panelGrid columns="3" cellpadding="10" style="width: 100%;">
+				
+				<!-- Campo Nome -->
+				<p:outputLabel for="nome" value="Nome:" />
+				<p:inputText id="nome" value="#{clienteBean.cliente.nome}" 
+							 required="true" label="Nome" style="width: 100%;"
+							 placeholder="Nome Completo" />
+				<p:message for="nome" />
+
+				<!-- Campo CPF -->
+				<p:outputLabel for="cpf" value="CPF:" />
+				<p:inputText id="cpf" value="#{clienteBean.cliente.cpf}" 
+							 required="true" label="CPF" style="width: 100%;"
+							 placeholder="Apenas números" />
+				<p:message for="cpf" />
+				
+				<!-- Campo Telefone -->
+				<p:outputLabel for="telefone" value="Telefone:" /> <!-- CORREÇÃO 1: for="telefone" -->
+				<p:inputText id="telefone" value="#{clienteBean.cliente.telefone}" 
+							 required="true" label="Telefone" style="width: 100%;"
+							 placeholder="(99) 99999-9999" />
+				<p:message for="telefone" /> <!-- CORREÇÃO 2: for="telefone" -->
+				
+				<!-- Botão de Ação (na última linha do grid) -->
+				<f:facet name="footer">
+					<div style="text-align: center; padding-top: 10px;">
+						<p:commandButton value="Salvar Cliente" action="#{clienteBean.salvar}" 
+										 update=":messages form-cadastro :tabela-clientes" 
+										 icon="pi pi-check" styleClass="ui-button-success" />
+					</div>
+				</f:facet>
+			</h:panelGrid>
+		</h:form>
+	</p:panel>
+	
+	<p:separator style="margin: 20px 0;" />
+
+	<!-- Tabela de Clientes Cadastrados -->
+	<p:panel header="Clientes Cadastrados" id="tabela-clientes" style="border-radius: 8px;">
+		<p:dataTable id="tabela" var="cli" value="#{clienteBean.clientes}" 
+					 emptyMessage="Nenhum cliente encontrado." rows="5" paginator="true"
+					 style="margin-top: 15px;">
+			
+			<p:column headerText="ID" style="width: 50px; text-align: center;">
+				<h:outputText value="#{cli.id}" />
+			</p:column>
+			
+			<p:column headerText="Nome" filterBy="#{cli.nome}">
+				<h:outputText value="#{cli.nome}" />
+			</p:column>
+			
+			<p:column headerText="CPF" style="text-align: center;">
+				<h:outputText value="#{cli.cpf}" />
+			</p:column>
+			
+			<p:column headerText="Telefone" style="text-align: center;">
+				<h:outputText value="#{cli.telefone}" /> <!-- CORREÇÃO 3: value="#{cli.telefone}" -->
+			</p:column>
+			
+		</p:dataTable>
+	</p:panel>
+	
+</div>
+
+
+</h:body>
+
+</html>

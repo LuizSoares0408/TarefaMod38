@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app version="4.0" xmlns="http://xmlns.jcp.org/xml/ns/javaee"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee http://xmlns.jcp.org/xml/ns/javaee/web-app_4_0.xsd">
+
+	<!-- Define o Facelets como motor de views -->
+	<context-param>
+		<param-name>jakarta.faces.PROJECT_STAGE</param-name>
+		<param-value>Development</param-value>
+	</context-param>
+	
+	<!-- Configuração do JSF Servlet (Usando o javax, que é mais compatível com certas bibliotecas) -->
+	<servlet>
+		<servlet-name>Faces Servlet</servlet-name>
+		<!-- CLASSE CORRIGIDA: Usa a especificação javax para melhor compatibilidade com Mojarra/MyFaces -->
+		<servlet-class>javax.faces.webapp.FacesServlet</servlet-class> 
+		<load-on-startup>1</load-on-startup>
+	</servlet>
+	
+	<!-- Mapeamento para todos os arquivos .xhtml -->
+	<servlet-mapping>
+		<servlet-name>Faces Servlet</servlet-name>
+		<url-pattern>*.xhtml</url-pattern>
+	</servlet-mapping>
+
+	<!-- Configuração de boas-vindas -->
+	<welcome-file-list>
+		<welcome-file>cliente.xhtml</welcome-file>
+		<!-- Remover faces/ daqui também ajuda a simplificar o mapeamento -->
+	</welcome-file-list>
+</web-app>
